@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Calculadora gratis: cuánto ganas de verdad en cada venta de Mercado Libre, con comisión, costo fijo, IVA y retenciones 2026.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://margenreal-dq3.pages.dev/">
+<meta property="og:title" content="¿Cuánto ganas de verdad en cada venta de Mercado Libre?">
+<meta property="og:description" content="Calculadora gratis de margen real: comisión, costo fijo, IVA y retenciones 2026. Por SIN · Soluciones Inteligentes Para Tu Negocio.">
+<meta property="og:image" content="https://margenreal-dq3.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Calculadora de margen real · Mercado Libre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Plan: ticket de venta. Entradas a la izquierda, desglose tipo recibo a la derecha; una cifra protagonista (ganancia). */
+:root{
+  --bg:#f3f5f2;
+  --surface:#ffffff;
+  --ink:#16201c;
+  --muted:#5b6762;
+  --line:#dbe1dc;
+  --accent:#1f6b4f;
+  --accent-ink:#ffffff;
+  --good:#1f7a4a; --good-bg:#e4f3ea;
+  --warn:#9a6200; --warn-bg:#fbf0d9;
+  --bad:#b3261e;  --bad-bg:#fbe7e5;
+  --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-num:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111714; --surface:#19211d; --ink:#e7ede9; --muted:#9aa8a1; --line:#2b3631;
+    --accent:#5cc497; --accent-ink:#0d1a14;
+    --good:#6fd39c; --good-bg:#16301f; --warn:#f0c062; --warn-bg:#33280f; --bad:#ff8a80; --bad-bg:#3a1a18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111714; --surface:#19211d; --ink:#e7ede9; --muted:#9aa8a1; --line:#2b3631;
+  --accent:#5cc497; --accent-ink:#0d1a14;
+  --good:#6fd39c; --good-bg:#16301f; --warn:#f0c062; --warn-bg:#33280f; --bad:#ff8a80; --bad-bg:#3a1a18;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 48px;display:grid;gap:24px}
+header h1{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:62ch}
+.brand{font-family:var(--font-display);font-weight:600;color:var(--accent);font-size:.95rem;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h2{font-family:var(--font-display);font-weight:600;font-size:1.15rem;margin:0 0 14px}
+.fields{display:grid;gap:14px}
+.field{display:grid;gap:4px}
+.field label{font-weight:500;font-size:.95rem}
+.hint{color:var(--muted);font-size:.83rem}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-family:var(--font-num)}
+input[type=number],select{width:100%;font:inherit;font-family:var(--font-num);font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+select{font-family:var(--font-body)}
+.money input{padding-left:26px}
+input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:500;color:var(--accent)}
+.adv{display:grid;gap:12px;margin-top:12px}
+.hero{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:6px}
+.hero .label{color:var(--muted);font-size:.9rem}
+.big{font-family:var(--font-num);font-size:clamp(2rem,6vw,2.8rem);line-height:1;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-weight:600;font-size:.85rem;padding:4px 10px;border-radius:999px}
+.pill.good{color:var(--good);background:var(--good-bg)}
+.pill.warn{color:var(--warn);background:var(--warn-bg)}
+.pill.bad{color:var(--bad);background:var(--bad-bg)}
+.sub{color:var(--muted);font-size:.92rem;margin:4px 0 16px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{padding:7px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+td.n{text-align:right;font-family:var(--font-num);font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:12px}
+tr.total td{border-bottom:none;border-top:2px solid var(--ink);font-weight:600;padding-top:10px}
+tr.sep td{border-bottom:none;padding:12px 0 2px;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.minp{margin-top:18px;padding:14px;border-radius:10px;background:var(--bg);display:grid;gap:8px}
+.minp .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.minp input{width:90px}
+.minp strong{font-family:var(--font-num);font-size:1.25rem}
+.note{color:var(--muted);font-size:.85rem;max-width:75ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:20px}
+.cta h2{font-family:var(--font-display);margin:0 0 4px;font-size:1.2rem}
+.cta p{margin:0;opacity:.92}
+.cta a{color:var(--accent-ink);font-weight:600}
+.btn{display:inline-block;background:var(--accent-ink);color:var(--accent);padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+footer{color:var(--muted);font-size:.83rem;display:grid;gap:6px}
+footer a{color:var(--accent)}
+@media (prefers-reduced-motion: no-preference){.big{transition:color .2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Margen Real</div>
+    <h1>¿Cuánto ganas de verdad en cada venta de Mercado Libre?</h1>
+    <p>Escribe el precio y tu costo. La calculadora resta la comisión, el costo fijo por unidad, el IVA de esos cargos, el envío y las retenciones de ISR e IVA de 2026.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="t-datos">
+      <h2 id="t-datos">Tu producto</h2>
+      <div class="fields">
+        <div class="field">
+          <label for="precio">Precio de venta (con IVA)</label>
+          <div class="money"><span>$</span><input id="precio" type="number" min="0" step="0.01" value="249"></div>
+        </div>
+        <div class="field">
+          <label for="costo">Costo del producto por unidad</label>
+          <div class="money"><span>$</span><input id="costo" type="number" min="0" step="0.01" value="110"></div>
+          <span class="hint" id="hint-costo">Lo que te cuesta comprarlo o fabricarlo.</span>
+        </div>
+        <div class="field">
+          <label for="comision">Comisión de tu categoría (%)</label>
+          <input id="comision" type="number" min="0" max="100" step="0.1" value="15">
+          <span class="hint">Varía por categoría y tipo de publicación; suele estar entre 8% y 20%. Consulta la tuya en Mercado Libre.</span>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="envio">Envío que pagas tú</label>
+            <div class="money"><span>$</span><input id="envio" type="number" min="0" step="0.01" value="0"></div>
+          </div>
+          <div class="field">
+            <label for="ads">Publicidad por venta</label>
+            <div class="money"><span>$</span><input id="ads" type="number" min="0" step="0.01" value="0"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="regimen">Tu situación fiscal</label>
+          <select id="regimen">
+            <option value="def" selected>Persona física con RFC, retención como pago definitivo</option>
+            <option value="sinrfc">Sin RFC registrado en Mercado Libre</option>
+            <option value="decl">Declaro cada mes (las retenciones las acredito)</option>
+          </select>
+          <span class="hint" id="hint-regimen"></span>
+        </div>
+
+        <details>
+          <summary>Ajustar tasas (cambian con frecuencia)</summary>
+          <div class="adv">
+            <div class="two">
+              <div class="field"><label for="f1">Costo fijo, precio menor a $99</label><div class="money"><span>$</span><input id="f1" type="number" min="0" step="0.01" value="25"></div></div>
+              <div class="field"><label for="f2">De $99 a menos de $149</label><div class="money"><span>$</span><input id="f2" type="number" min="0" step="0.01" value="30"></div></div>
+              <div class="field"><label for="f3">De $149 a menos de $299</label><div class="money"><span>$</span><input id="f3" type="number" min="0" step="0.01" value="37"></div></div>
+              <div class="field"><label for="iva">IVA (%)</label><input id="iva" type="number" min="0" step="0.1" value="16"></div>
+              <div class="field"><label for="risr">Retención ISR con RFC (%)</label><input id="risr" type="number" min="0" step="0.1" value="2.5"></div>
+              <div class="field"><label for="riva">Retención IVA con RFC (%)</label><input id="riva" type="number" min="0" step="0.1" value="8"></div>
+              <div class="field"><label for="risr2">Retención ISR sin RFC (%)</label><input id="risr2" type="number" min="0" step="0.1" value="20"></div>
+              <div class="field"><label for="riva2">Retención IVA sin RFC (%)</label><input id="riva2" type="number" min="0" step="0.1" value="16"></div>
+            </div>
+            <span class="hint">Productos de $299 o más no pagan costo fijo. Valores de referencia a noviembre de 2026.</span>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="t-res" aria-live="polite">
+      <h2 id="t-res">Resultado por venta</h2>
+      <div class="hero">
+        <div>
+          <div class="label" id="lbl-ganancia">Te queda de ganancia</div>
+          <div class="big" id="ganancia">$0.00</div>
+        </div>
+        <span class="pill good" id="estado">Margen sano</span>
+      </div>
+      <p class="sub" id="margen">0% del precio de venta</p>
+
+      <table>
+        <tbody id="desglose"></tbody>
+      </table>
+
+      <div class="minp">
+        <div class="row">
+          <label for="objetivo">Quiero ganar al menos</label>
+          <input id="objetivo" type="number" min="0" max="90" step="1" value="20">
+          <span>% del precio</span>
+        </div>
+        <div class="row">Precio mínimo sugerido: <strong id="pmin">$0</strong></div>
+        <span class="hint" id="pmin-nota"></span>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta" aria-label="Siguiente paso">
+    <div>
+      <h2>¿Quieres ver esto para todos tus productos, automático?</h2>
+      <p>Estamos preparando la versión que se conecta a tu cuenta. Escríbenos para ser de los primeros: solucionesinteligentespn.mx@gmail.com</p>
+    </div>
+    <a class="btn" href="mailto:solucionesinteligentespn.mx@gmail.com?subject=Quiero%20Margen%20Real">Quiero acceso anticipado</a>
+  </section>
+
+  <footer>
+    <p>Estimación con fines informativos; no es asesoría fiscal. Las comisiones, los costos fijos y las retenciones cambian: confirma las tasas vigentes en Mercado Libre y con tu contador. La base de las retenciones se calcula sobre el precio sin IVA.</p>
+    <p>Una herramienta de SIN · Soluciones Inteligentes Para Tu Negocio · Culiacán, Sinaloa.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
+  const mxn = new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN'});
+  const pct = v => (v*100).toLocaleString('es-MX',{maximumFractionDigits:1}) + '%';
+
+  function rates(){
+    return {
+      com: num('comision')/100, f1: num('f1'), f2: num('f2'), f3: num('f3'),
+      iva: num('iva')/100, risr: num('risr')/100, riva: num('riva')/100,
+      risr2: num('risr2')/100, riva2: num('riva2')/100
+    };
+  }
+
+  // Lógica pura: precio con IVA y costos -> desglose
+  function calc(p, costo, envio, ads, reg, r){
+    const fijo = p <= 0 ? 0 : p < 99 ? r.f1 : p < 149 ? r.f2 : p < 299 ? r.f3 : 0;
+    const comision = p * r.com;
+    const ivaCargos = (comision + fijo) * r.iva;
+    const base = p / (1 + r.iva);
+    const ivaVenta = p - base;
+    let retIsr, retIva;
+    if (reg === 'sinrfc'){ retIsr = base * r.risr2; retIva = base * r.riva2; }
+    else { retIsr = base * r.risr; retIva = base * r.riva; }
+    const deposito = p - comision - fijo - ivaCargos - envio - retIsr - retIva;
+    let ganancia;
+    if (reg === 'decl'){
+      // Retenciones acreditables; el IVA de la venta es del SAT y el IVA de los cargos se acredita.
+      ganancia = base - comision - fijo - envio - ads - costo;
+    } else {
+      // Retenciones tratadas como impuesto final (pago definitivo, o sin RFC).
+      ganancia = p - comision - fijo - ivaCargos - envio - ads - costo - retIsr - retIva;
+    }
+    return {p, fijo, comision, ivaCargos, base, ivaVenta, retIsr, retIva, deposito, ganancia, margen: p > 0 ? ganancia / p : 0};
+  }
+
+  function minPrice(costo, envio, ads, reg, r, objetivo){
+    for (let p = 1; p <= 200000; p += 1){
+      const c = calc(p, costo, envio, ads, reg, r);
+      if (c.ganancia > 0 && c.margen >= objetivo) return p;
+    }
+    return null;
+  }
+
+  function row(label, value, cls){
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td class="n">' + value + '</td></tr>';
+  }
+  function sep(label){ return '<tr class="sep"><td colspan="2">' + label + '</td></tr>'; }
+
+  function render(){
+    const r = rates();
+    const reg = $('regimen').value;
+    const p = num('precio'), costo = num('costo'), envio = num('envio'), ads = num('ads');
+    const c = calc(p, costo, envio, ads, reg, r);
+    const decl = reg === 'decl';
+
+    const hints = {
+      def: 'Opción para personas físicas con ingresos por plataformas de hasta $300,000 al año: lo retenido cuenta como tu pago de impuestos.',
+      sinrfc: 'Sin RFC registrado, la plataforma retiene mucho más. Registrar tu RFC en Mercado Libre baja las retenciones.',
+      decl: 'Las retenciones se restan del depósito, pero las acreditas en tu declaración. En este modo escribe costo, envío y publicidad sin IVA.'
+    };
+    $('hint-regimen').textContent = hints[reg];
+    $('lbl-ganancia').textContent = decl ? 'Ganancia antes de tu ISR anual' : 'Te queda de ganancia';
+
+    $('ganancia').textContent = mxn.format(c.ganancia);
+    $('margen').textContent = pct(c.margen) + ' del precio de venta';
+    const est = $('estado');
+    if (c.ganancia < 0){ est.className = 'pill bad'; est.textContent = 'Pierdes dinero'; $('ganancia').style.color = 'var(--bad)'; }
+    else if (c.margen < 0.10){ est.className = 'pill warn'; est.textContent = 'Margen bajo (menos de 10%)'; $('ganancia').style.color = 'var(--warn)'; }
+    else { est.className = 'pill good'; est.textContent = 'Margen sano'; $('ganancia').style.color = 'var(--good)'; }
+
+    let h = '';
+    h += row('Precio de venta', mxn.format(c.p));
+    h += sep('Cargos de Mercado Libre');
+    h += row('Comisión (' + pct(r.com) + ')', '−' + mxn.format(c.comision));
+    h += row('Costo fijo por unidad', c.fijo ? '−' + mxn.format(c.fijo) : 'No aplica');
+    h += row('IVA de esos cargos', '−' + mxn.format(c.ivaCargos));
+    h += row('Envío que pagas', '−' + mxn.format(envio));
+    h += sep('Retenciones del SAT');
+    h += row('ISR retenido', '−' + mxn.format(c.retIsr));
+    h += row('IVA retenido', '−' + mxn.format(c.retIva));
+    h += row('Depósito estimado en Mercado Pago', mxn.format(c.deposito), 'total');
+    h += sep('Tus costos');
+    h += row('Costo del producto', '−' + mxn.format(costo));
+    h += row('Publicidad', '−' + mxn.format(ads));
+    if (decl){
+      h += row('IVA de la venta (se paga al SAT)', mxn.format(c.ivaVenta));
+      h += row('Retenciones que acreditas', mxn.format(c.retIsr + c.retIva));
+    }
+    h += row(decl ? 'Ganancia antes de ISR' : 'Ganancia por venta', mxn.format(c.ganancia), 'total');
+    $('desglose').innerHTML = h;
+
+    const obj = num('objetivo')/100;
+    const m = minPrice(costo, envio, ads, reg, r, obj);
+    $('pmin').textContent = m === null ? 'Sin solución' : mxn.format(m);
+    $('pmin-nota').textContent = m === null
+      ? 'Con estos costos no se alcanza ese margen. Prueba un objetivo menor.'
+      : (m < 299 ? 'Ojo: desde $299 ya no pagas costo fijo; a veces subir un poco el precio mejora mucho el margen.' : 'Precio redondeado al peso.');
+  }
+
+  document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', render));
+  render();
+
+  window.__calc = calc;
+})();
+</script>
+</body>
+</html>
